@@ -8,7 +8,11 @@ import { site } from '@/site.config';
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getEpisodes()).map((e) => ({ slug: e.slug }));
+  const slugs = (await getEpisodes()).map((e) => ({ slug: e.slug }));
+
+  // A static export needs at least one page here. Before the first release
+  // (or if the bucket lists nothing) build a placeholder that shows the 404 page.
+  return slugs.length ? slugs : [{ slug: 'coming-soon' }];
 }
 
 type Params = { params: Promise<{ slug: string }> };
