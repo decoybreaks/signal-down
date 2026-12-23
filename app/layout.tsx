@@ -23,7 +23,6 @@ export const viewport: Viewport = { themeColor: '#0b0b0a' };
 
 const nav = [
   { href: '/episodes/', label: 'Episodes' },
-  { href: '/about/', label: 'About' },
   { href: '/subscribe/', label: 'Subscribe' },
   { href: '/links/', label: 'Links' },
 ];

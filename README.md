@@ -1,6 +1,6 @@
 # Signal Down
 
-Website for **Signal Down**, a monthly drum and bass classics mix series by Decoy.
+Website for **Signal Down**, a monthly drum and bass mix series by Decoy.
 
 Next.js static export, hosted free on GitHub Pages. MP3s live on Cloudflare R2, not in this repo.
 
@@ -49,7 +49,7 @@ Episodes are not in this repo. Each one has an ID like `SIGNAL_DOWN_001` and a f
 
 ## Settings
 
-Name, description, contact emails and social links are in `site.config.ts`. Empty links are hidden. Colours and fonts are at the top of `app/globals.css` and `app/layout.tsx`. The About page text is `content/about.md`.
+Name, description, contact emails and social links are in `site.config.ts`. Empty links are hidden. Colours and fonts are at the top of `app/globals.css` and `app/layout.tsx`.
 
 ## Deploy to GitHub Pages
 

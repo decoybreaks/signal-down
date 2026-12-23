@@ -4,9 +4,9 @@
 export const site = {
   name: 'Signal Down',
   artist: 'Decoy',
-  tagline: 'A monthly mix series of drum and bass classics',
+  tagline: 'monthly drum and bass mixes by Decoy',
   description:
-    'Signal Down is a monthly mix series by Decoy, digging through the drum and bass classics: jungle, techstep, liquid and the rollers that built the sound.',
+    'Signal Down is a monthly drum and bass mix series by Decoy. One hour of rollers, liquid and deep cuts, out on the second Friday of every month.',
 
   // Full public address of the site, no trailing slash. The deploy workflow
   // sets SITE_URL automatically from your GitHub Pages settings.

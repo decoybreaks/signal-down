@@ -11,9 +11,9 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Monthly · mixed by {site.artist}</p>
+        <p className="eyebrow">Monthly · second Friday · mixed by {site.artist}</p>
         <h1>
-          Drum &amp; bass <span className="accent">classics</span>, one hour a month.
+          One hour. <span className="accent">170+ BPM</span>. Every month.
         </h1>
         <p className="lede">{site.description}</p>
       </section>
