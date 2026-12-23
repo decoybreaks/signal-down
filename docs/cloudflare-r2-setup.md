@@ -67,7 +67,7 @@ There are two kinds.
 {
   "id": "SIGNAL_DOWN_001",
   "title": "Cold Start",
-  "date": "2026-12-23",
+  "date": "2027-01-08",
   "summary": "One line for cards, link previews and podcast apps.",
   "description": "Longer notes for the episode page. **Markdown** works.",
   "duration": "1:00:57",
@@ -117,7 +117,7 @@ Check the JSON before uploading: a missing comma or quote stops the build with a
 
 ## Step 4: Connect a public custom domain
 
-This makes the files reachable at `https://media.signal-down.com/...`.
+This makes the files reachable at `https://media.signal-down.com/...`. The bucket's page in the Cloudflare dashboard (`dash.cloudflare.com/.../buckets/signal-down-media`) is only for you to manage the files. It is not a public address, and it doesn't work as `MEDIA_URL`.
 
 1. Open the bucket and go to **Settings**.
 2. Under **Public access** > **Custom Domains**, click **Connect Domain** (or **Add**).
@@ -230,10 +230,14 @@ Without `MEDIA_URL`, the site uses the sample copy in `public/media/` (same layo
 
 ## Releasing an episode
 
+Episodes come out on the **second Friday of every month**, starting with `SIGNAL_DOWN_001` on 8 January 2027. The next dates are 12 February, 12 March, 9 April, 14 May and 11 June 2027. Put the release date in the episode's `manifest.json` as `"date"`.
+
+You can upload an episode, and list it in the top-level manifest, any time before its date. It stays hidden until then.
+
 1. Pick the ID, e.g. `SIGNAL_DOWN_003`, and make the folder `SIGNAL_DOWN_003` with its `manifest.json` (title and release date), `signal_down_003.mp3`, `signal_down_003.tracklist.txt` and any shorts.
 2. Upload the folder.
 3. Add the ID to the top-level `manifest.json` and upload it.
-4. That's it. The site rebuilds every morning at 05:15 UTC and shows the episode from its date. To publish sooner, run the deploy workflow by hand from the Actions tab.
+4. That's it. The site rebuilds every morning at 05:15 UTC, so on release day the episode appears at about 05:20 UTC. To publish sooner, run the deploy workflow by hand from the Actions tab.
 
 ## Caching
 
