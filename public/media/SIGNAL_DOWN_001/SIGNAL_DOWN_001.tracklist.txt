@@ -1,8 +1,0 @@
-# SIGNAL DOWN 001 - Amen To That
-# One track per line: time Artist - Title [Label]
-00:00 Example Artist - Intro Dubplate [Example Label]
-04:12 Example Artist - Rollers Convention [Example Label]
-08:40 Another Artist - Time Stretch [Second Label]
-13:05 Another Artist - Reese Theory [Second Label]
-18:30 Third Artist - Techstep Pressure [Third Label]
-24:10 Third Artist - Liquid Interlude [Third Label]

@@ -6,7 +6,7 @@ import MixcloudEmbed from './MixcloudEmbed';
 import Tracklist from './Tracklist';
 
 /**
- * Shows the player an episode asks for in manifest.json:
+ * Shows the player an episode asks for in its manifest.json:
  *   player: own      -> our HTML5 player (needs mp3)
  *   player: mixcloud -> Mixcloud embed (needs mixcloud)
  *   player: both     -> our player, with a Listen on Mixcloud button

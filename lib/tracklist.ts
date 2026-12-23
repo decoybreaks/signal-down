@@ -18,7 +18,7 @@ export function toSeconds(time: string): number {
 const LINE = /^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+?)\s+[-–—]\s+(.+?)(?:\s*\[([^\]]+)\])?\s*$/;
 
 /**
- * Reads a SIGNAL_DOWN_001.tracklist.txt file: one track per line,
+ * Reads a signal_down_001.tracklist.txt file: one track per line,
  * `time Artist - Title [Label]`. The label is optional. Blank lines and
  * lines starting with # are skipped. Lines that don't match are reported
  * through `onSkip` so a typo doesn't silently drop a track.

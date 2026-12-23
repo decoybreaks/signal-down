@@ -31,7 +31,7 @@ Dependabot (`.github/dependabot.yml`) opens update pull requests once a month fo
 
 ## Episodes come from Cloudflare R2
 
-Episodes are not in this repo. Each one is a folder in the Cloudflare R2 bucket (`SIGNAL_DOWN_001/SIGNAL_DOWN_001.mp3`, `SIGNAL_DOWN_001.tracklist.txt`, `shorts/`), and a `manifest.json` at the top of the bucket lists them with their title, date and player settings. The site reads the manifest and tracklists when it builds.
+Episodes are not in this repo. Each one has an ID like `SIGNAL_DOWN_001` and a folder of that name in the Cloudflare R2 bucket, holding lowercase files (`SIGNAL_DOWN_001/` with `manifest.json`, `signal_down_001.mp3`, `signal_down_001.tracklist.txt` and `shorts/`). The folder's `manifest.json` holds its title, date and player settings, and a `manifest.json` at the top of the bucket lists the IDs. The site reads them when it builds.
 
 **[docs/cloudflare-r2-setup.md](docs/cloudflare-r2-setup.md)** is the step-by-step guide: setting up the bucket, the folder layout, the manifest and tracklist formats, uploading, and releasing an episode.
 

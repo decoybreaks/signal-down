@@ -59,7 +59,7 @@ If the browser shows the old account already signed in, sign out of github.com i
 
 1. In the repo, go to **Settings** > **Pages**.
 2. Under **Build and deployment** > **Source**, choose **GitHub Actions**.
-3. Go to the **Actions** tab. The push already started **Deploy to GitHub Pages**. If it failed because Pages wasn't on yet, open it and click **Re-run all jobs**, or use **Deploy to GitHub Pages** > **Run workflow**.
+3. Go to the **Actions** tab. The push already started **Checks and deploy**. If it failed because Pages wasn't on yet, open it and click **Re-run all jobs**, or use **Checks and deploy** > **Run workflow**.
 4. When it finishes with a green tick, the site is live at `https://decoybreaks.github.io/signal-down/`.
 
 ## Step 6: Connect the domain
@@ -72,7 +72,7 @@ Once the R2 bucket from [cloudflare-r2-setup.md](cloudflare-r2-setup.md) is live
 
 1. In the repo, go to **Settings** > **Secrets and variables** > **Actions** > **Variables** tab.
 2. Click **New repository variable**. Name: `MEDIA_URL`. Value: `https://media.signal-down.com`.
-3. **Actions** > **Deploy to GitHub Pages** > **Run workflow**.
+3. **Actions** > **Checks and deploy** > **Run workflow**.
 
 Until then, the site shows the sample episodes in `public/media/`.
 

@@ -78,7 +78,7 @@ Because `www` points at GitHub too, GitHub automatically redirects `www.signal-d
 
 1. Still in **Settings** > **Pages**, wait for the **Enforce HTTPS** checkbox to become clickable. GitHub is requesting the certificate in the background. This normally takes a few minutes, occasionally up to an hour (GitHub says up to 24 hours).
 2. Tick **Enforce HTTPS**. Visitors to `http://` are then sent to `https://`.
-3. Rebuild the site once so it picks up the new address for its links and podcast feed: **Actions** > **Deploy to GitHub Pages** > **Run workflow**. The workflow reads the domain from the Pages settings by itself.
+3. Rebuild the site once so it picks up the new address for its links and podcast feed: **Actions** > **Checks and deploy** > **Run workflow**. The workflow reads the domain from the Pages settings by itself.
 
 If the checkbox stays greyed out for over an hour: check that all records from Step 3 are grey-cloud (DNS only), that no extra A, AAAA or CNAME records exist for `@` or `www`, then remove the custom domain in **Settings** > **Pages**, save, and add it again. That restarts the certificate request.
 

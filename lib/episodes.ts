@@ -7,14 +7,16 @@ export type { Track } from './tracklist';
 export { toSeconds } from './tracklist';
 
 /*
- * Episodes come from a manifest.json in the media bucket (Cloudflare R2):
+ * Episodes come from the media bucket (Cloudflare R2). The folder is named
+ * exactly like the episode ID; the files inside are lowercase:
  *
- *   manifest.json
+ *   manifest.json                     the episode IDs: { "episodes": ["SIGNAL_DOWN_001"] }
  *   SIGNAL_DOWN_001/
- *     SIGNAL_DOWN_001.mp3
- *     SIGNAL_DOWN_001.tracklist.txt
- *     cover.jpg               (optional, name it in the manifest)
- *     shorts/short_01.mp4     (optional, list them in the manifest)
+ *     manifest.json                   this episode's title, date, player and so on
+ *     signal_down_001.mp3
+ *     signal_down_001.tracklist.txt
+ *     cover.jpg                       (optional, name it in the episode manifest)
+ *     shorts/short_01.mp4             (optional, list them in the episode manifest)
  *
  * MEDIA_URL is the bucket's public address, e.g. https://media.your-domain.com.
  * Without it, the site reads the sample copy in public/media/ instead, so it
@@ -24,13 +26,20 @@ export { toSeconds } from './tracklist';
 const MEDIA_URL = (process.env.MEDIA_URL ?? '').replace(/\/$/, '');
 const LOCAL_DIR = path.join(process.cwd(), 'public', 'media');
 const LOCAL_BASE = '/media'; // asset() adds the base path where these are used
-// Busts Cloudflare's cache so each build sees the latest manifest and tracklists.
+// Busts Cloudflare's cache so each build sees the latest manifests and tracklists.
 const BUILD_STAMP = Date.now();
+// Episode IDs (= folder names): letters, digits, _ and -. Files inside use the ID in lowercase.
+const ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 
 export type PlayerMode = 'own' | 'mixcloud' | 'both';
 
-type ManifestEpisode = {
-  id: string;
+/** The top-level manifest.json: which episodes exist, by ID. */
+type Index = { episodes: string[] };
+
+/** <ID>/manifest.json: one episode's details. */
+type EpisodeManifest = {
+  /** Optional, e.g. SIGNAL_DOWN_001. If given it must match the ID in the top-level manifest. */
+  id?: string;
   title: string;
   date: string;
   summary?: string;
@@ -41,11 +50,9 @@ type ManifestEpisode = {
   download?: boolean;
   cover?: string;
   shorts?: string[];
-  /** Full URL that replaces <id>/<id>.mp3, e.g. for testing with another file. */
+  /** Full URL that replaces <ID>/<id>.mp3, e.g. for testing with another file. */
   mp3?: string;
 };
-
-type Manifest = { episodes: ManifestEpisode[] };
 
 export type Episode = {
   id: string;
@@ -96,6 +103,19 @@ async function readText(rel: string): Promise<string | undefined> {
   }
 }
 
+/** Reads and parses a JSON file. Missing file -> undefined. */
+async function readJson<T>(rel: string): Promise<T | undefined> {
+  const text = await readText(rel);
+  if (text === undefined) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(text) as T;
+  } catch (e) {
+    throw new Error(`${rel} is not valid JSON: ${(e as Error).message}`);
+  }
+}
+
 /** File size for podcast apps. Only asked of real URLs; failures are ignored. */
 async function contentLength(url: string): Promise<number | undefined> {
   if (!isUrl(url)) {
@@ -115,10 +135,39 @@ async function contentLength(url: string): Promise<number | undefined> {
   }
 }
 
-function check(ep: ManifestEpisode, i: number) {
-  const where = `manifest.json episode #${i + 1}${ep?.id ? ` (${ep.id})` : ''}`;
-  if (!ep || typeof ep.id !== 'string' || !/^[A-Za-z0-9_-]+$/.test(ep.id)) {
-    throw new Error(`${where}: "id" must be a folder name like SIGNAL_DOWN_001`);
+function checkIndex(index: Index | undefined): string[] {
+  if (!index || !Array.isArray(index.episodes)) {
+    throw new Error('manifest.json needs an "episodes" list, like { "episodes": ["SIGNAL_DOWN_001"] }');
+  }
+  const ids = index.episodes;
+  ids.forEach((id, i) => {
+    if (typeof id !== 'string' || !ID_PATTERN.test(id)) {
+      throw new Error(
+        `manifest.json episode #${i + 1} (${JSON.stringify(id)}) must be an ID like SIGNAL_DOWN_001`,
+      );
+    }
+  });
+  const lower = ids.map((id) => id.toLowerCase());
+  const dupes = ids.filter((_, i) => lower.indexOf(lower[i]) !== i);
+  if (dupes.length) {
+    throw new Error(`manifest.json lists ${dupes.join(', ')} more than once`);
+  }
+
+  return ids;
+}
+
+function checkEpisode(id: string, ep: EpisodeManifest | undefined): asserts ep is EpisodeManifest {
+  const where = `${id}/manifest.json`;
+  if (!ep) {
+    throw new Error(`manifest.json lists "${id}", but ${where} was not found`);
+  }
+  if (typeof ep !== 'object' || Array.isArray(ep)) {
+    throw new Error(`${where}: expected an object like { "title": "...", "date": "2026-12-01" }`);
+  }
+  if (ep.id !== undefined && String(ep.id).toLowerCase() !== id.toLowerCase()) {
+    throw new Error(
+      `${where}: "id" is "${ep.id}" but manifest.json lists "${id}". Remove "id" or make them match.`,
+    );
   }
   if (typeof ep.title !== 'string' || !ep.title) {
     throw new Error(`${where}: "title" is missing`);
@@ -131,9 +180,13 @@ function check(ep: ManifestEpisode, i: number) {
   }
 }
 
-async function buildEpisode(ep: ManifestEpisode): Promise<Episode> {
-  const { id } = ep;
-  const tracklistText = await readText(`${id}/${id}.tracklist.txt`);
+async function buildEpisode(id: string): Promise<Episode> {
+  // SIGNAL_DOWN_001/signal_down_001.mp3: the folder keeps the ID's case, file names are lowercase.
+  const name = id.toLowerCase();
+  const ep = await readJson<EpisodeManifest>(`${id}/manifest.json`);
+  checkEpisode(id, ep);
+
+  const tracklistText = await readText(`${id}/${name}.tracklist.txt`);
   const badLines: string[] = [];
   const tracklist = tracklistText
     ? parseTracklist(tracklistText, (line, n) => badLines.push(`  line ${n}: ${line}`))
@@ -141,17 +194,18 @@ async function buildEpisode(ep: ManifestEpisode): Promise<Episode> {
   // Stop the build rather than publish a tracklist with tracks missing.
   if (badLines.length) {
     throw new Error(
-      `${id}/${id}.tracklist.txt has ${badLines.length} line(s) that can't be read.\n` +
+      `${id}/${name}.tracklist.txt has ${badLines.length} line(s) that can't be read.\n` +
         `Each line should look like: 04:12 Artist - Title [Label]\n${badLines.join('\n')}`,
     );
   }
 
-  const mp3 = ep.mp3 || fileUrl(id, `${id}.mp3`);
+  const mp3 = ep.mp3 || fileUrl(id, `${name}.mp3`);
   const description = (ep.description ?? '').trim();
 
   return {
     id,
-    slug: id.toLowerCase().replace(/_/g, '-'),
+    // SIGNAL_DOWN_001 -> /episodes/signal-down-001/
+    slug: name.replace(/_/g, '-'),
     number: Number(id.match(/(\d+)$/)?.[1] ?? 0),
     title: ep.title,
     date: ep.date,
@@ -171,22 +225,14 @@ async function buildEpisode(ep: ManifestEpisode): Promise<Episode> {
 }
 
 async function loadAll(): Promise<Episode[]> {
-  const text = await readText('manifest.json');
-  if (!text) {
+  const index = await readJson<Index>('manifest.json');
+  if (!index) {
     console.warn(`[episodes] No manifest.json found ${MEDIA_URL ? `at ${MEDIA_URL}` : 'in public/media'}`);
 
     return [];
   }
-  let manifest: Manifest;
-  try {
-    manifest = JSON.parse(text);
-  } catch (e) {
-    throw new Error(`manifest.json is not valid JSON: ${(e as Error).message}`);
-  }
-  const list = Array.isArray(manifest?.episodes) ? manifest.episodes : [];
-  list.forEach(check);
 
-  return Promise.all(list.map(buildEpisode));
+  return Promise.all(checkIndex(index).map(buildEpisode));
 }
 
 // One load per build. In `next dev` it reloads on every request so edits show up.
