@@ -10,7 +10,7 @@ on:
   pull_request:
   # Rebuild every morning so episodes dated today go live on their own.
   schedule:
-    - cron: "15 5 * * *" # 05:15 UTC daily
+    - cron: '15 5 * * *' # 05:15 UTC daily
   workflow_dispatch:
 
 permissions:

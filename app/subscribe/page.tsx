@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { getEpisodes } from "@/lib/episodes";
-import { absolute } from "@/lib/paths";
-import { linkLabels, site } from "@/site.config";
+import type { Metadata } from 'next';
+import { getEpisodes } from '@/lib/episodes';
+import { absolute } from '@/lib/paths';
+import { linkLabels, site } from '@/site.config';
 
-export const metadata: Metadata = { title: "Subscribe" };
+export const metadata: Metadata = { title: 'Subscribe' };
 
-const subscribeKeys = ["mixcloud", "youtube", "applePodcasts", "spotify", "newsletter"] as const;
+const subscribeKeys = ['mixcloud', 'youtube', 'applePodcasts', 'spotify', 'newsletter'] as const;
 
 export default async function SubscribePage() {
   const links = subscribeKeys.filter((k) => site.links[k]);
@@ -27,7 +27,7 @@ export default async function SubscribePage() {
         ))}
         {feedHasEpisodes && (
           <li>
-            <a href={absolute("/feed.xml")}>Podcast RSS feed</a>
+            <a href={absolute('/feed.xml')}>Podcast RSS feed</a>
           </li>
         )}
       </ul>

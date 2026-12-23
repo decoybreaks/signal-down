@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import EpisodePlayer from "@/components/EpisodePlayer";
-import { episodeCode, formatDate, getEpisode, getEpisodes } from "@/lib/episodes";
-import { absolute, asset } from "@/lib/paths";
-import { site } from "@/site.config";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import EpisodePlayer from '@/components/EpisodePlayer';
+import { episodeCode, formatDate, getEpisode, getEpisodes } from '@/lib/episodes';
+import { absolute, asset } from '@/lib/paths';
+import { site } from '@/site.config';
 
 export const dynamicParams = false;
 
@@ -15,15 +15,18 @@ type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const episode = await getEpisode((await params).slug);
-  if (!episode) return {};
+  if (!episode) {
+    return {};
+  }
   const title = `${episodeCode(episode.number)}: ${episode.title}`;
+
   return {
     title,
     description: episode.summary,
     openGraph: {
       title: `${site.name} ${title}`,
       description: episode.summary,
-      type: "website",
+      type: 'website',
       images: episode.cover ? [absolute(episode.cover)] : undefined,
     },
   };
@@ -31,7 +34,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function EpisodePage({ params }: Params) {
   const episode = await getEpisode((await params).slug);
-  if (!episode) notFound();
+  if (!episode) {
+    notFound();
+  }
   const code = episodeCode(episode.number);
 
   return (
@@ -48,7 +53,7 @@ export default async function EpisodePage({ params }: Params) {
         <div>
           <p className="eyebrow">
             {code} · {formatDate(episode.date)}
-            {episode.duration ? ` · ${episode.duration}` : ""}
+            {episode.duration ? ` · ${episode.duration}` : ''}
           </p>
           <h1>{episode.title}</h1>
           <p className="muted">Mixed by {site.artist}</p>

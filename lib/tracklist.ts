@@ -8,7 +8,7 @@ export type Track = {
 
 export function toSeconds(time: string): number {
   return time
-    .split(":")
+    .split(':')
     .map(Number)
     .reduce((total, part) => total * 60 + (Number.isFinite(part) ? part : 0), 0);
 }
@@ -26,18 +26,22 @@ const LINE = /^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+?)\s+[-–—]\s+(.+?)(?:\s*\[([^
 export function parseTracklist(text: string, onSkip?: (line: string, lineNo: number) => void): Track[] {
   const tracks: Track[] = [];
   text
-    .replace(/^\uFEFF/, "")
+    .replace(/^\uFEFF/, '')
     .split(/\r?\n/)
     .forEach((raw, i) => {
       const line = raw.trim();
-      if (!line || line.startsWith("#")) return;
+      if (!line || line.startsWith('#')) {
+        return;
+      }
       const m = LINE.exec(line);
       if (!m) {
         onSkip?.(line, i + 1);
+
         return;
       }
       const [, time, artist, title, label] = m;
       tracks.push({ time, seconds: toSeconds(time), artist, title, label: label?.trim() || undefined });
     });
+
   return tracks.sort((a, b) => a.seconds - b.seconds);
 }

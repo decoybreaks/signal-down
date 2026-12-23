@@ -1,31 +1,31 @@
-import type { Metadata, Viewport } from "next";
-import Link from "next/link";
-import { Archivo_Black, Inter, JetBrains_Mono } from "next/font/google";
-import { absolute } from "@/lib/paths";
-import { site } from "@/site.config";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import Link from 'next/link';
+import { Archivo_Black, Inter, JetBrains_Mono } from 'next/font/google';
+import { absolute } from '@/lib/paths';
+import { site } from '@/site.config';
+import './globals.css';
 
-const display = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const display = Archivo_Black({ weight: '400', subsets: ['latin'], variable: '--font-display' });
+const body = Inter({ subsets: ['latin'], variable: '--font-body' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}: ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   alternates: {
-    types: { "application/rss+xml": [{ url: absolute("/feed.xml"), title: `${site.name} podcast` }] },
+    types: { 'application/rss+xml': [{ url: absolute('/feed.xml'), title: `${site.name} podcast` }] },
   },
-  openGraph: { siteName: site.name, type: "website" },
+  openGraph: { siteName: site.name, type: 'website' },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0b0a" };
+export const viewport: Viewport = { themeColor: '#0b0b0a' };
 
 const nav = [
-  { href: "/episodes/", label: "Episodes" },
-  { href: "/about/", label: "About" },
-  { href: "/subscribe/", label: "Subscribe" },
-  { href: "/links/", label: "Links" },
+  { href: '/episodes/', label: 'Episodes' },
+  { href: '/about/', label: 'About' },
+  { href: '/subscribe/', label: 'Subscribe' },
+  { href: '/links/', label: 'Links' },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

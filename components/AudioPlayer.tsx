@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { Track } from "@/lib/episodes";
-import Tracklist from "./Tracklist";
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Track } from '@/lib/episodes';
+import Tracklist from './Tracklist';
 
 type Props = {
   src: string;
@@ -14,12 +14,15 @@ type Props = {
 };
 
 function clock(total: number): string {
-  if (!Number.isFinite(total) || total < 0) total = 0;
+  if (!Number.isFinite(total) || total < 0) {
+    total = 0;
+  }
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = Math.floor(total % 60);
-  const mm = h ? String(m).padStart(2, "0") : String(m);
-  return `${h ? `${h}:` : ""}${mm}:${String(s).padStart(2, "0")}`;
+  const mm = h ? String(m).padStart(2, '0') : String(m);
+
+  return `${h ? `${h}:` : ''}${mm}:${String(s).padStart(2, '0')}`;
 }
 
 export default function AudioPlayer({ src, title, code, artist, cover, tracklist }: Props) {
@@ -36,54 +39,70 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
 
   const seek = useCallback((seconds: number, play = false) => {
     const el = audio.current;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
     el.currentTime = Math.max(0, Math.min(seconds, el.duration || seconds));
     setTime(el.currentTime);
-    if (play) void el.play();
+    if (play) {
+      void el.play();
+    }
   }, []);
 
   const toggle = useCallback(() => {
     const el = audio.current;
-    if (!el) return;
-    if (el.paused) void el.play();
-    else el.pause();
+    if (!el) {
+      return;
+    }
+    if (el.paused) {
+      void el.play();
+    } else {
+      el.pause();
+    }
   }, []);
 
   // Start position from a shared link, e.g. ?t=754
   useEffect(() => {
-    const t = Number(new URLSearchParams(window.location.search).get("t"));
+    const t = Number(new URLSearchParams(window.location.search).get('t'));
     if (t > 0 && audio.current) {
       const el = audio.current;
       const jump = () => seek(t);
-      if (el.readyState >= 1) jump();
-      else el.addEventListener("loadedmetadata", jump, { once: true });
+      if (el.readyState >= 1) {
+        jump();
+      } else {
+        el.addEventListener('loadedmetadata', jump, { once: true });
+      }
     }
   }, [seek]);
 
   // Lock-screen and headphone controls
   useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
+    if (!('mediaSession' in navigator)) {
+      return;
+    }
     const ms = navigator.mediaSession;
     ms.metadata = new MediaMetadata({
       title: nowPlaying ? `${nowPlaying.artist} – ${nowPlaying.title}` : title,
       artist: artist,
       album: `${code}: ${title}`,
-      artwork: cover ? [{ src: new URL(cover, window.location.href).href, sizes: "512x512" }] : [],
+      artwork: cover ? [{ src: new URL(cover, window.location.href).href, sizes: '512x512' }] : [],
     });
   }, [nowPlaying, title, artist, code, cover]);
 
   useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
+    if (!('mediaSession' in navigator)) {
+      return;
+    }
     const ms = navigator.mediaSession;
     const el = audio.current;
     const handlers: [MediaSessionAction, MediaSessionActionHandler][] = [
-      ["play", () => void el?.play()],
-      ["pause", () => el?.pause()],
-      ["seekbackward", (d) => el && seek(el.currentTime - (d.seekOffset ?? 15))],
-      ["seekforward", (d) => el && seek(el.currentTime + (d.seekOffset ?? 30))],
-      ["seekto", (d) => d.seekTime != null && seek(d.seekTime)],
-      ["previoustrack", () => el && seek(prevStart(tracklist, el.currentTime))],
-      ["nexttrack", () => el && seek(nextStart(tracklist, el.currentTime) ?? el.currentTime)],
+      ['play', () => void el?.play()],
+      ['pause', () => el?.pause()],
+      ['seekbackward', (d) => el && seek(el.currentTime - (d.seekOffset ?? 15))],
+      ['seekforward', (d) => el && seek(el.currentTime + (d.seekOffset ?? 30))],
+      ['seekto', (d) => d.seekTime != null && seek(d.seekTime)],
+      ['previoustrack', () => el && seek(prevStart(tracklist, el.currentTime))],
+      ['nexttrack', () => el && seek(nextStart(tracklist, el.currentTime) ?? el.currentTime)],
     ];
     for (const [action, handler] of handlers) {
       try {
@@ -92,6 +111,7 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
         /* action not supported in this browser */
       }
     }
+
     return () => {
       for (const [action] of handlers) {
         try {
@@ -103,13 +123,13 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
 
   async function share() {
     const url = new URL(window.location.href);
-    url.searchParams.set("t", String(Math.floor(time)));
+    url.searchParams.set('t', String(Math.floor(time)));
     try {
       await navigator.clipboard.writeText(url.toString());
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt("Copy this link", url.toString());
+      window.prompt('Copy this link', url.toString());
     }
   }
 
@@ -130,7 +150,9 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
         onDurationChange={(e) => setDuration(e.currentTarget.duration)}
         onProgress={(e) => {
           const b = e.currentTarget.buffered;
-          if (b.length) setBuffered(b.end(b.length - 1));
+          if (b.length) {
+            setBuffered(b.end(b.length - 1));
+          }
         }}
         onError={() => setError(true)}
       />
@@ -139,7 +161,7 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
         <button
           className="play-btn"
           onClick={toggle}
-          aria-label={playing ? "Pause" : "Play"}
+          aria-label={playing ? 'Pause' : 'Play'}
           disabled={error}
         >
           {playing ? (
@@ -159,14 +181,14 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
             <span className="player-code">{code}</span>
             <span className="player-track">
               {error
-                ? "Audio unavailable right now"
+                ? 'Audio unavailable right now'
                 : nowPlaying
                   ? `${nowPlaying.artist} – ${nowPlaying.title}`
                   : title}
             </span>
           </div>
 
-          <div className="scrub" style={{ "--pct": `${pct}%`, "--buf": `${bufPct}%` } as React.CSSProperties}>
+          <div className="scrub" style={{ '--pct': `${pct}%`, '--buf': `${bufPct}%` } as React.CSSProperties}>
             <div className="scrub-buf" />
             <div className="scrub-fill" />
             {duration > 0 &&
@@ -201,7 +223,7 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
               <button onClick={() => seek(time + 30)} aria-label="Forward 30 seconds">
                 +30
               </button>
-              <button onClick={share}>{copied ? "Link copied" : "Share this moment"}</button>
+              <button onClick={share}>{copied ? 'Link copied' : 'Share this moment'}</button>
             </span>
           </div>
         </div>
@@ -214,6 +236,7 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
 
 function prevStart(tracks: Track[], now: number): number {
   const starts = tracks.map((t) => t.seconds).filter((s) => s < now - 3);
+
   return starts.length ? starts[starts.length - 1] : 0;
 }
 

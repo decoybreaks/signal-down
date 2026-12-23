@@ -17,7 +17,7 @@ To preview episodes dated in the future: `SHOW_FUTURE=1 npm run dev` (PowerShell
 
 ## Formatting and linting
 
-Prettier formats the code and ESLint (with the Next.js rules) checks it.
+Prettier formats the code and ESLint (with the Next.js rules) checks it. House style, shared with frozenairmusic.github.io: single quotes, braces on every `if`/`else`/loop, a blank line before every `return`, at most one empty line in a row, and no `any` types.
 
 ```bash
 npm run format       # fix formatting in every file

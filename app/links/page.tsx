@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { getEpisodes, episodeCode } from "@/lib/episodes";
-import { linkLabels, site } from "@/site.config";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { getEpisodes, episodeCode } from '@/lib/episodes';
+import { linkLabels, site } from '@/site.config';
 
-export const metadata: Metadata = { title: "Links" };
+export const metadata: Metadata = { title: 'Links' };
 
 // The page to put in your Instagram bio, instead of Linktree.
 export default async function LinksPage() {

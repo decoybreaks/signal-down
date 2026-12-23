@@ -1,9 +1,9 @@
-import { episodeCode, type Episode } from "@/lib/episodes";
-import { asset } from "@/lib/paths";
-import { site } from "@/site.config";
-import AudioPlayer from "./AudioPlayer";
-import MixcloudEmbed from "./MixcloudEmbed";
-import Tracklist from "./Tracklist";
+import { episodeCode, type Episode } from '@/lib/episodes';
+import { asset } from '@/lib/paths';
+import { site } from '@/site.config';
+import AudioPlayer from './AudioPlayer';
+import MixcloudEmbed from './MixcloudEmbed';
+import Tracklist from './Tracklist';
 
 /**
  * Shows the player an episode asks for in manifest.json:
@@ -20,8 +20,8 @@ export default function EpisodePlayer({
   showTracklist?: boolean;
 }) {
   const { mp3, mixcloud, player } = episode;
-  const useOwn = !!mp3 && (player !== "mixcloud" || !mixcloud);
-  const useEmbed = !!mixcloud && (player === "mixcloud" || !mp3);
+  const useOwn = !!mp3 && (player !== 'mixcloud' || !mixcloud);
+  const useEmbed = !!mixcloud && (player === 'mixcloud' || !mp3);
   const code = episodeCode(episode.number);
 
   return (
@@ -47,7 +47,7 @@ export default function EpisodePlayer({
       {!useOwn && !useEmbed && <p className="muted">Audio coming soon.</p>}
 
       <div className="episode-actions">
-        {mixcloud && player === "both" && (
+        {mixcloud && player === 'both' && (
           <a className="btn" href={mixcloud} target="_blank" rel="noopener">
             Listen on Mixcloud
           </a>

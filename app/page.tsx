@@ -1,8 +1,8 @@
-import Link from "next/link";
-import EpisodeCard from "@/components/EpisodeCard";
-import EpisodePlayer from "@/components/EpisodePlayer";
-import { episodeCode, formatDate, getEpisodes } from "@/lib/episodes";
-import { site } from "@/site.config";
+import Link from 'next/link';
+import EpisodeCard from '@/components/EpisodeCard';
+import EpisodePlayer from '@/components/EpisodePlayer';
+import { episodeCode, formatDate, getEpisodes } from '@/lib/episodes';
+import { site } from '@/site.config';
 
 export default async function Home() {
   const episodes = await getEpisodes();
@@ -21,7 +21,7 @@ export default async function Home() {
       {latest ? (
         <section aria-labelledby="latest">
           <h2 id="latest">
-            Latest: {episodeCode(latest.number)}{" "}
+            Latest: {episodeCode(latest.number)}{' '}
             <Link href={`/episodes/${latest.slug}/`}>{latest.title}</Link>
           </h2>
           <p className="muted mono">{formatDate(latest.date)}</p>

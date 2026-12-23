@@ -11,6 +11,7 @@ function feedPath(url: string): string {
 
 export default function MixcloudEmbed({ url, title }: Props) {
   const src = `https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=0&feed=${encodeURIComponent(feedPath(url))}`;
+
   return (
     <iframe
       className="mixcloud"

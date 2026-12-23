@@ -1,9 +1,10 @@
-import Link from "next/link";
-import { episodeCode, formatDate, type Episode } from "@/lib/episodes";
-import { asset } from "@/lib/paths";
+import Link from 'next/link';
+import { episodeCode, formatDate, type Episode } from '@/lib/episodes';
+import { asset } from '@/lib/paths';
 
 export default function EpisodeCard({ episode }: { episode: Episode }) {
   const code = episodeCode(episode.number);
+
   return (
     <Link href={`/episodes/${episode.slug}/`} className="card">
       <div className="card-cover">
@@ -19,7 +20,7 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
           {code} · {formatDate(episode.date)}
         </span>
         <h3>{episode.title}</h3>
-        {episode.labels.length > 0 && <p className="card-labels">{episode.labels.join(" / ")}</p>}
+        {episode.labels.length > 0 && <p className="card-labels">{episode.labels.join(' / ')}</p>}
       </div>
     </Link>
   );

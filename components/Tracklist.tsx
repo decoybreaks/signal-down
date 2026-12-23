@@ -1,4 +1,4 @@
-import type { Track } from "@/lib/episodes";
+import type { Track } from '@/lib/episodes';
 
 type Props = {
   tracks: Track[];
@@ -13,8 +13,8 @@ export default function Tracklist({ tracks, active = -1, onSeek }: Props) {
       {tracks.map((t, i) => (
         <li
           key={i}
-          className={i === active ? "is-active" : undefined}
-          aria-current={i === active ? "true" : undefined}
+          className={i === active ? 'is-active' : undefined}
+          aria-current={i === active ? 'true' : undefined}
         >
           {onSeek ? (
             <button

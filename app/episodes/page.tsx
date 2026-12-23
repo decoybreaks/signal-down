@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
-import EpisodeCard from "@/components/EpisodeCard";
-import { getEpisodes } from "@/lib/episodes";
+import type { Metadata } from 'next';
+import EpisodeCard from '@/components/EpisodeCard';
+import { getEpisodes } from '@/lib/episodes';
 
-export const metadata: Metadata = { title: "Episodes" };
+export const metadata: Metadata = { title: 'Episodes' };
 
 export default async function EpisodesPage() {
   const episodes = await getEpisodes();
+
   return (
     <>
       <p className="eyebrow">Archive</p>

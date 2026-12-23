@@ -1,13 +1,13 @@
-import fs from "node:fs";
-import path from "node:path";
-import type { Metadata } from "next";
-import { marked } from "marked";
-import { site } from "@/site.config";
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Metadata } from 'next';
+import { marked } from 'marked';
+import { site } from '@/site.config';
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: 'About' };
 
 export default function AboutPage() {
-  const md = fs.readFileSync(path.join(process.cwd(), "content", "about.md"), "utf8");
+  const md = fs.readFileSync(path.join(process.cwd(), 'content', 'about.md'), 'utf8');
   const html = marked.parse(md, { async: false });
 
   return (
