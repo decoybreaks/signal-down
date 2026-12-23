@@ -365,8 +365,12 @@ h3 {
     gap: 1.5rem;
     padding: 1.25rem;
   }
+  /* Full-width square cover on phones, like the episode page */
   .latest-cover {
-    max-width: 260px;
+    width: 100%;
+  }
+  .latest-cover .cover-fallback {
+    font-size: clamp(2rem, 11vw, 3rem);
   }
 }
 @media (max-width: 760px) {
