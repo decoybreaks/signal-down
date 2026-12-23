@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { episodeCode, formatDate, type Episode } from '@/lib/episodes';
+import { episodeCode, showDate, type Episode } from '@/lib/episodes';
 import { asset } from '@/lib/paths';
 
 export default function EpisodeCard({ episode }: { episode: Episode }) {
@@ -17,7 +17,7 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
       </div>
       <div className="card-body">
         <span className="card-code mono">
-          {code} · {formatDate(episode.date)}
+          {code} · {showDate(episode)}
         </span>
         <h3>{episode.title}</h3>
         {episode.labels.length > 0 && <p className="card-labels">{episode.labels.join(' / ')}</p>}

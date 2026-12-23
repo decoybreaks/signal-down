@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import EpisodePlayer from '@/components/EpisodePlayer';
-import { episodeCode, formatDate, getEpisode, getEpisodes } from '@/lib/episodes';
+import { episodeCode, showDate, getEpisode, getEpisodes } from '@/lib/episodes';
 import { absolute, asset } from '@/lib/paths';
 import { site } from '@/site.config';
 
@@ -52,7 +52,7 @@ export default async function EpisodePage({ params }: Params) {
         </div>
         <div>
           <p className="eyebrow">
-            {code} · {formatDate(episode.date)}
+            {code} · {showDate(episode)}
             {episode.duration ? ` · ${episode.duration}` : ''}
           </p>
           <h1>{episode.title}</h1>

@@ -269,6 +269,18 @@ h3 {
   padding: 1.25rem;
 }
 
+/* With a tracklist, the player fits the screen: controls stay put and the list scrolls inside. */
+.player.has-tracklist {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  scroll-margin-top: 1rem;
+}
+.player.has-tracklist .player-main {
+  flex: none;
+}
+
 .player-main {
   display: flex;
   gap: 1.25rem;
@@ -400,6 +412,20 @@ h3 {
   margin: 1.25rem 0 0;
   padding: 0;
   border-top: 1px solid var(--line);
+}
+.tracklist.is-scroll {
+  position: relative; /* rows measure their offset from the list */
+  flex: 1 1 auto;
+  min-height: 12rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.tracklist.is-scroll:focus-visible {
+  outline-offset: -2px;
+}
+.tracklist.has-more {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
 }
 .tracklist li {
   display: grid;

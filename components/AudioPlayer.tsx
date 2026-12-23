@@ -137,7 +137,7 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
   const bufPct = duration ? (buffered / duration) * 100 : 0;
 
   return (
-    <div className="player">
+    <div className={tracklist.length > 0 ? 'player has-tracklist' : 'player'}>
       <audio
         ref={audio}
         src={src}
@@ -229,7 +229,9 @@ export default function AudioPlayer({ src, title, code, artist, cover, tracklist
         </div>
       </div>
 
-      {tracklist.length > 0 && <Tracklist tracks={tracklist} active={active} onSeek={(s) => seek(s, true)} />}
+      {tracklist.length > 0 && (
+        <Tracklist tracks={tracklist} active={active} onSeek={(s) => seek(s, true)} scroll />
+      )}
     </div>
   );
 }
