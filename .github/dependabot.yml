@@ -7,6 +7,13 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    ignore:
+      # `typescript` stays on 6.0 because typescript-eslint (the linter) does
+      # not support TypeScript 7 yet. The type check already runs on
+      # TypeScript 7 through the `@typescript/native` alias in package.json.
+      # Remove this once typescript-eslint supports TypeScript 7.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
     groups:
       # Minor and patch updates arrive together in one pull request.
       minor-and-patch:
