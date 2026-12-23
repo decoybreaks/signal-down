@@ -392,9 +392,14 @@ h3 {
 @media (max-width: 640px) {
   .episode-head {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
+  /* Full-width square cover on phones */
   .episode-head .card-cover {
-    max-width: 220px;
+    width: 100%;
+  }
+  .episode-head .cover-fallback {
+    font-size: clamp(2rem, 11vw, 3rem);
   }
 }
 .episode-head h1 {
