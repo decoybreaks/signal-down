@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import EpisodePlayer from '@/components/EpisodePlayer';
-import { episodeCode, showDate, getEpisode, getEpisodes } from '@/lib/episodes';
+import { episodeCode, formatDate, getEpisode, getEpisodes } from '@/lib/episodes';
 import { absolute, asset } from '@/lib/paths';
 import { site } from '@/site.config';
 
@@ -55,12 +55,32 @@ export default async function EpisodePage({ params }: Params) {
           )}
         </div>
         <div>
-          <p className="eyebrow">
-            {code} · {showDate(episode)}
-            {episode.duration ? ` · ${episode.duration}` : ''}
-          </p>
+          <p className="eyebrow">{code}</p>
           <h1>{episode.title}</h1>
-          <p className="muted">Mixed by {site.artist}</p>
+          <dl className="stats">
+            <div>
+              <dt>Mixed by</dt>
+              <dd>{episode.dj}</dd>
+            </div>
+            <div>
+              <dt>Released</dt>
+              <dd>
+                <time dateTime={episode.date}>{formatDate(episode.date)}</time>
+              </dd>
+            </div>
+            {episode.duration && (
+              <div>
+                <dt>Length</dt>
+                <dd>{episode.duration}</dd>
+              </div>
+            )}
+            {episode.tracklist.length > 0 && (
+              <div>
+                <dt>Tracks</dt>
+                <dd>{episode.tracklist.length}</dd>
+              </div>
+            )}
+          </dl>
         </div>
       </header>
 

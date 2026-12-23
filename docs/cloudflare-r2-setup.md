@@ -61,13 +61,14 @@ There are two kinds.
 }
 ```
 
-**`manifest.json` inside each episode folder** describes that episode. Only `title` and `date` are required.
+**`manifest.json` inside each episode folder** describes that episode. Only `title`, `date` and `dj` are required.
 
 ```json
 {
   "id": "SIGNAL_DOWN_001",
   "title": "Cold Start",
   "date": "2026-12-23",
+  "dj": "Decoy",
   "summary": "One line for cards, link previews and podcast apps.",
   "description": "Longer notes for the episode page. **Markdown** works.",
   "duration": "1:00:57",
@@ -85,6 +86,7 @@ Why two: everything about an episode lives in its own folder, so uploading or fi
 | ------------- | ------------------------------------------------------------------------------------------------------ |
 | `title`       | Episode title, shown as `SIGNAL DOWN 001: Title`.                                                      |
 | `date`        | Release date, `YYYY-MM-DD` (UTC). The episode stays hidden until then.                                 |
+| `dj`          | Who mixed it, shown as "Mixed by Decoy".                                                               |
 | `summary`     | Optional one-liner. Defaults to the first paragraph of `description`.                                  |
 | `description` | Optional Markdown for the episode page.                                                                |
 | `duration`    | Optional length shown in the header, e.g. `"58:20"`.                                                   |
@@ -234,7 +236,7 @@ Episodes come out on the **second Friday of every month**. The 2027 dates start 
 
 You can upload an episode, and list it in the top-level manifest, any time before its date. It stays hidden until then.
 
-1. Pick the ID, e.g. `SIGNAL_DOWN_003`, and make the folder `SIGNAL_DOWN_003` with its `manifest.json` (title and release date), `signal_down_003.mp3`, `signal_down_003.tracklist.txt` and any shorts.
+1. Pick the ID, e.g. `SIGNAL_DOWN_003`, and make the folder `SIGNAL_DOWN_003` with its `manifest.json` (title, release date and DJ), `signal_down_003.mp3`, `signal_down_003.tracklist.txt` and any shorts.
 2. Upload the folder.
 3. Add the ID to the top-level `manifest.json` and upload it.
 4. That's it. The site rebuilds every morning at 05:15 UTC, so on release day the episode appears at about 05:20 UTC. To publish sooner, run the deploy workflow by hand from the Actions tab.

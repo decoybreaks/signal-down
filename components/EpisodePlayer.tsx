@@ -1,6 +1,5 @@
 import { episodeCode, type Episode } from '@/lib/episodes';
 import { asset } from '@/lib/paths';
-import { site } from '@/site.config';
 import AudioPlayer from './AudioPlayer';
 import MixcloudEmbed from './MixcloudEmbed';
 import Tracklist from './Tracklist';
@@ -31,7 +30,7 @@ export default function EpisodePlayer({
           src={asset(mp3!)}
           title={episode.title}
           code={code}
-          artist={site.artist}
+          artist={episode.dj}
           cover={episode.cover ? asset(episode.cover) : undefined}
           tracklist={showTracklist ? episode.tracklist : []}
         />

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import EpisodeCard from '@/components/EpisodeCard';
-import EpisodePlayer from '@/components/EpisodePlayer';
-import { episodeCode, showDate, getEpisodes } from '@/lib/episodes';
+import LatestEpisode from '@/components/LatestEpisode';
+import { getEpisodes } from '@/lib/episodes';
 import { site } from '@/site.config';
 
 export default async function Home() {
@@ -18,18 +18,7 @@ export default async function Home() {
         <p className="lede">{site.description}</p>
       </section>
 
-      {latest ? (
-        <section aria-labelledby="latest">
-          <h2 id="latest">
-            Latest: {episodeCode(latest.number)}{' '}
-            <Link href={`/episodes/${latest.slug}/`}>{latest.title}</Link>
-          </h2>
-          <p className="muted mono">{showDate(latest)}</p>
-          <EpisodePlayer episode={latest} />
-        </section>
-      ) : (
-        <p className="muted">The first episode lands soon.</p>
-      )}
+      {latest ? <LatestEpisode episode={latest} /> : <p className="muted">The first episode lands soon.</p>}
 
       {rest.length > 0 && (
         <section aria-labelledby="previous">

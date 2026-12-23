@@ -42,6 +42,8 @@ type EpisodeManifest = {
   id?: string;
   title: string;
   date: string;
+  /** Who mixed it, shown as "Mixed by <dj>". */
+  dj: string;
   summary?: string;
   description?: string;
   duration?: string;
@@ -60,6 +62,7 @@ export type Episode = {
   number: number;
   title: string;
   date: string; // YYYY-MM-DD, the release date
+  dj: string;
   mp3?: string;
   mp3Bytes?: number;
   mixcloud?: string;
@@ -175,6 +178,9 @@ function checkEpisode(id: string, ep: EpisodeManifest | undefined): asserts ep i
   if (typeof ep.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ep.date)) {
     throw new Error(`${where}: "date" must look like 2026-12-01`);
   }
+  if (typeof ep.dj !== 'string' || !ep.dj.trim()) {
+    throw new Error(`${where}: "dj" is missing, e.g. "dj": "Decoy"`);
+  }
   if (ep.player && !['own', 'mixcloud', 'both'].includes(ep.player)) {
     throw new Error(`${where}: "player" must be own, mixcloud or both`);
   }
@@ -209,6 +215,7 @@ async function buildEpisode(id: string): Promise<Episode> {
     number: Number(id.match(/(\d+)$/)?.[1] ?? 0),
     title: ep.title,
     date: ep.date,
+    dj: ep.dj.trim(),
     mp3,
     mp3Bytes: await contentLength(mp3),
     mixcloud: ep.mixcloud || undefined,
@@ -267,9 +274,20 @@ export async function getEpisode(slug: string): Promise<Episode | undefined> {
   return (await getEpisodes()).find((e) => e.slug === slug);
 }
 
-/** The release date as shown on the site: "Released: 8 January 2027". */
-export function showDate(e: Pick<Episode, 'date'>): string {
-  return `Released: ${formatDate(e.date)}`;
+/** Episodes come out on the second Friday of each month. Returns the next one after today (UTC), as YYYY-MM-DD. */
+export function nextReleaseDate(from = today()): string {
+  const [y, m] = from.split('-').map(Number);
+  for (let i = 0; i < 3; i++) {
+    const first = new Date(Date.UTC(y, m - 1 + i, 1));
+    const offset = (5 - first.getUTCDay() + 7) % 7; // days to the first Friday
+    const second = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1 + offset + 7));
+    const iso = second.toISOString().slice(0, 10);
+    if (iso > from) {
+      return iso;
+    }
+  }
+
+  return from;
 }
 
 export function formatDate(date: string): string {

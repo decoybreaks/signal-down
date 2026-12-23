@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { episodeCode, showDate, type Episode } from '@/lib/episodes';
+import { episodeCode, formatDate, type Episode } from '@/lib/episodes';
 import { asset } from '@/lib/paths';
-import { site } from '@/site.config';
 
 export default function EpisodeCard({ episode }: { episode: Episode }) {
   const code = episodeCode(episode.number);
@@ -17,11 +16,16 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
         )}
       </div>
       <div className="card-body">
-        <span className="card-code mono">
-          {code} · {showDate(episode)}
-        </span>
-        <h3>{episode.title}</h3>
-        <p className="card-labels">Selected and mixed by {site.artist}</p>
+        <span className="card-code">{code}</span>
+        <h3 className="card-title">{episode.title}</h3>
+        <div className="card-foot">
+          <span className="card-dj">
+            Mixed by <strong>{episode.dj}</strong>
+          </span>
+          <time className="card-date" dateTime={episode.date}>
+            {formatDate(episode.date)}
+          </time>
+        </div>
       </div>
     </Link>
   );

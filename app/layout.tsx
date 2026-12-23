@@ -53,9 +53,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="site-footer">
           <span>
-            {site.name} · mixed by {site.artist}
+            {site.name} – selected and mixed by {site.artist}
           </span>
-          <span className="mono muted">170 BPM and holding</span>
+          <span className="mono muted">170+ BPM and holding</span>
         </footer>
       </body>
     </html>
