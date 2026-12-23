@@ -42,8 +42,6 @@ type EpisodeManifest = {
   id?: string;
   title: string;
   date: string;
-  /** Optional text shown in front of the date, e.g. "Preview release". */
-  dateLabel?: string;
   summary?: string;
   description?: string;
   duration?: string;
@@ -62,7 +60,6 @@ export type Episode = {
   number: number;
   title: string;
   date: string; // YYYY-MM-DD, the release date
-  dateLabel?: string;
   mp3?: string;
   mp3Bytes?: number;
   mixcloud?: string;
@@ -178,9 +175,6 @@ function checkEpisode(id: string, ep: EpisodeManifest | undefined): asserts ep i
   if (typeof ep.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ep.date)) {
     throw new Error(`${where}: "date" must look like 2026-12-01`);
   }
-  if (ep.dateLabel !== undefined && typeof ep.dateLabel !== 'string') {
-    throw new Error(`${where}: "dateLabel" must be text, like "Preview release"`);
-  }
   if (ep.player && !['own', 'mixcloud', 'both'].includes(ep.player)) {
     throw new Error(`${where}: "player" must be own, mixcloud or both`);
   }
@@ -215,7 +209,6 @@ async function buildEpisode(id: string): Promise<Episode> {
     number: Number(id.match(/(\d+)$/)?.[1] ?? 0),
     title: ep.title,
     date: ep.date,
-    dateLabel: ep.dateLabel?.trim() || undefined,
     mp3,
     mp3Bytes: await contentLength(mp3),
     mixcloud: ep.mixcloud || undefined,
@@ -274,9 +267,9 @@ export async function getEpisode(slug: string): Promise<Episode | undefined> {
   return (await getEpisodes()).find((e) => e.slug === slug);
 }
 
-/** The release date as shown on the site, with the episode's dateLabel in front if it has one. */
-export function showDate(e: Pick<Episode, 'date' | 'dateLabel'>): string {
-  return e.dateLabel ? `${e.dateLabel} ${formatDate(e.date)}` : formatDate(e.date);
+/** The release date as shown on the site: "Released: 8 January 2027". */
+export function showDate(e: Pick<Episode, 'date'>): string {
+  return `Released: ${formatDate(e.date)}`;
 }
 
 export function formatDate(date: string): string {

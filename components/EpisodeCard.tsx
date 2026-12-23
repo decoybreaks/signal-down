@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { episodeCode, showDate, type Episode } from '@/lib/episodes';
 import { asset } from '@/lib/paths';
+import { site } from '@/site.config';
 
 export default function EpisodeCard({ episode }: { episode: Episode }) {
   const code = episodeCode(episode.number);
@@ -20,7 +21,7 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
           {code} · {showDate(episode)}
         </span>
         <h3>{episode.title}</h3>
-        {episode.labels.length > 0 && <p className="card-labels">{episode.labels.join(' / ')}</p>}
+        <p className="card-labels">Selected and mixed by {site.artist}</p>
       </div>
     </Link>
   );

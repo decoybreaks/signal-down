@@ -81,21 +81,20 @@ There are two kinds.
 
 Why two: everything about an episode lives in its own folder, so uploading or fixing one episode never touches the others. The top-level list is still needed because a public bucket can't be browsed, so the site has to be told which episodes to read. The build reads one small extra file per episode, which takes a fraction of a second. If a listed folder has no `manifest.json`, or one has a mistake, the build stops and names the file, and the live site keeps the previous version.
 
-| Field         | What it does                                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------------ |
-| `title`       | Episode title, shown as `SIGNAL DOWN 001: Title`.                                                            |
-| `date`        | Release date, `YYYY-MM-DD` (UTC). The episode stays hidden until then.                                       |
-| `dateLabel`   | Optional text shown in front of the date, e.g. `"Preview release"` gives "Preview release 23 December 2026". |
-| `summary`     | Optional one-liner. Defaults to the first paragraph of `description`.                                        |
-| `description` | Optional Markdown for the episode page.                                                                      |
-| `duration`    | Optional length shown in the header, e.g. `"58:20"`.                                                         |
-| `mixcloud`    | Optional Mixcloud show URL.                                                                                  |
-| `player`      | `own` (the site's player), `mixcloud` (embed only) or `both`. Defaults to `own`.                             |
-| `download`    | `true` shows the Download MP3 button and adds the episode to the podcast feed. Defaults to `false`.          |
-| `cover`       | Optional image file in the episode folder, or a full URL.                                                    |
-| `shorts`      | Optional list of files in the episode's `shorts/` folder. They show as clips on the episode page.            |
-| `mp3`         | Optional full URL that replaces `<ID>/<id>.mp3`. Only needed for testing with a file hosted elsewhere.       |
-| `id`          | Optional, e.g. `SIGNAL_DOWN_001`. If you add it, it must match the ID in the top-level manifest.             |
+| Field         | What it does                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| `title`       | Episode title, shown as `SIGNAL DOWN 001: Title`.                                                      |
+| `date`        | Release date, `YYYY-MM-DD` (UTC). The episode stays hidden until then.                                 |
+| `summary`     | Optional one-liner. Defaults to the first paragraph of `description`.                                  |
+| `description` | Optional Markdown for the episode page.                                                                |
+| `duration`    | Optional length shown in the header, e.g. `"58:20"`.                                                   |
+| `mixcloud`    | Optional Mixcloud show URL.                                                                            |
+| `player`      | `own` (the site's player), `mixcloud` (embed only) or `both`. Defaults to `own`.                       |
+| `download`    | `true` shows the Download MP3 button and adds the episode to the podcast feed. Defaults to `false`.    |
+| `cover`       | Optional image file in the episode folder, or a full URL.                                              |
+| `shorts`      | Optional list of files in the episode's `shorts/` folder. They show as clips on the episode page.      |
+| `mp3`         | Optional full URL that replaces `<ID>/<id>.mp3`. Only needed for testing with a file hosted elsewhere. |
+| `id`          | Optional, e.g. `SIGNAL_DOWN_001`. If you add it, it must match the ID in the top-level manifest.       |
 
 Check the JSON before uploading: a missing comma or quote stops the build with a message saying what is wrong. Pasting it into [jsonlint.com](https://jsonlint.com) or opening it in VS Code shows mistakes straight away.
 
