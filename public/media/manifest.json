@@ -1,0 +1,29 @@
+{
+  "episodes": [
+    {
+      "id": "SIGNAL_DOWN_001",
+      "title": "Amen To That",
+      "date": "2026-12-01",
+      "summary": "Episode one goes back to the breakbeat. Ninety-something, Amen-heavy, all killer.",
+      "description": "Episode one goes back to the breakbeat. Ninety-something, Amen-heavy, all killer.\n\nWrite anything you like here in **Markdown**: the story behind the mix, shout-outs, where it was recorded.",
+      "duration": "1:00:00",
+      "mixcloud": "https://www.mixcloud.com/decoy/signal-down-001-amen-to-that/",
+      "player": "own",
+      "download": false,
+      "mp3": "https://samplelib.com/mp3/sample-speech-30m.mp3",
+      "shorts": []
+    },
+    {
+      "id": "SIGNAL_DOWN_002",
+      "title": "Darkside Rollers",
+      "date": "2026-12-14",
+      "summary": "Episode two heads into the dark. Reese bass, techstep tension and late-night rollers.",
+      "duration": "58:20",
+      "mixcloud": "https://www.mixcloud.com/decoy/signal-down-002-darkside-rollers/",
+      "player": "both",
+      "download": true,
+      "mp3": "https://samplelib.com/mp3/sample-speech-30m.mp3",
+      "shorts": []
+    }
+  ]
+}

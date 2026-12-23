@@ -1,2 +1,66 @@
-# signal-down
-Signal Down website for monthly podcasts
+# Signal Down
+
+Website for **Signal Down**, a monthly drum and bass classics mix series by Decoy.
+
+Next.js static export, hosted free on GitHub Pages. MP3s live on Cloudflare R2, not in this repo.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+```
+
+To preview episodes dated in the future: `SHOW_FUTURE=1 npm run dev` (PowerShell: `$env:SHOW_FUTURE=1; npm run dev`).
+
+`npm run build` writes the finished site to `out/`, and `npm start` serves that folder.
+
+## Formatting and linting
+
+Prettier formats the code and ESLint (with the Next.js rules) checks it.
+
+```bash
+npm run format       # fix formatting in every file
+npm run lint:fix     # fix what ESLint can fix by itself
+npm run check        # what the pull request check runs: formatting, lint, type check
+```
+
+Every pull request runs `.github/workflows/ci.yml`: formatting, lint, type check and a full build. To stop a pull request being merged until those pass, go to **Settings → Branches → Add branch protection rule** (or **Rules → Rulesets**) for `main`, turn on **Require status checks to pass**, and pick the **checks** job. It shows up in the list after the workflow has run once.
+
+## Episodes come from Cloudflare R2
+
+Episodes are not in this repo. Each one is a folder in the Cloudflare R2 bucket (`SIGNAL_DOWN_001/SIGNAL_DOWN_001.mp3`, `SIGNAL_DOWN_001.tracklist.txt`, `shorts/`), and a `manifest.json` at the top of the bucket lists them with their title, date and player settings. The site reads the manifest and tracklists when it builds.
+
+**[docs/cloudflare-r2-setup.md](docs/cloudflare-r2-setup.md)** is the step-by-step guide: setting up the bucket, the folder layout, the manifest and tracklist formats, uploading, and releasing an episode.
+
+- `MEDIA_URL` is the bucket address (e.g. `https://media.signal-down.com`). Set it as a repository variable on GitHub for the deploy, or in your terminal locally.
+- Without `MEDIA_URL`, the site uses the sample copy in `public/media/`, which has the same layout as the bucket.
+- An episode dated in the future stays hidden until its date, and the site rebuilds every day at 05:15 UTC, so it goes live by itself.
+
+## The player
+
+`components/AudioPlayer.tsx` is a small client component around `<audio>`. It streams the MP3 straight from R2, highlights the current track, seeks when you click a timestamp, copies a "share this moment" link (`?t=seconds`), and sets the Media Session so lock-screen and headphone controls show the mix and current track.
+
+## The podcast feed
+
+`/feed.xml` is generated at build time (`app/feed.xml/route.ts`). It only lists episodes with `download: true`, so it stays empty until you are happy with the licensing side. Swap `public/cover.svg` for a 3000×3000 JPG or PNG and point `podcastCover` at it in `site.config.ts` before submitting the feed to Apple Podcasts or Spotify.
+
+## Settings
+
+Name, description, contact emails and social links are in `site.config.ts`. Empty links are hidden. Colours and fonts are at the top of `app/globals.css` and `app/layout.tsx`. The About page text is `content/about.md`.
+
+## Deploy to GitHub Pages
+
+The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`, every morning, and on demand from the Actions tab.
+
+One-time setup:
+
+1. In the repo on GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main`. The site appears at `https://decoybreaks.github.io/signal-down/` (the workflow handles the sub-path). First time? [docs/github-setup.md](docs/github-setup.md) walks through the first push and sign-in.
+3. For the custom domain `signal-down.com` (DNS records, HTTPS, email forwarding), follow **[docs/domain-setup.md](docs/domain-setup.md)**.
+
+No CNAME file is needed: with Actions deploys the domain is stored in the Pages settings. The next build picks up the new domain for the feed and share links automatically.
+
+## Audio on Cloudflare R2
+
+See [docs/cloudflare-r2-setup.md](docs/cloudflare-r2-setup.md).

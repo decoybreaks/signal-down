@@ -46,3 +46,9 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# local test audio and video (real files live on Cloudflare R2)
+public/media/**/*.mp3
+public/media/**/*.mp4
+public/media/**/*.jpg
+public/media/**/*.png

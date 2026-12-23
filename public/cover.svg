@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1400" width="1400" height="1400">
+  <!-- Placeholder podcast cover. Podcast apps want a 3000x3000 JPG or PNG; replace before submitting the feed. -->
+  <rect width="1400" height="1400" fill="#0b0b0a"/>
+  <g stroke="#ffb400" stroke-width="10" fill="none" opacity="0.9">
+    <path d="M100 760 L260 760 L300 640 L350 900 L400 560 L450 960 L500 700 L540 760 L1300 760"/>
+  </g>
+  <text x="100" y="420" font-family="Arial Black, Arial, sans-serif" font-size="190" fill="#f1ede4">SIGNAL</text>
+  <text x="100" y="1180" font-family="Arial Black, Arial, sans-serif" font-size="190" fill="#ffb400">DOWN</text>
+  <text x="104" y="1280" font-family="Courier New, monospace" font-size="48" fill="#8f8a7e">MIXED BY DECOY</text>
+</svg>
