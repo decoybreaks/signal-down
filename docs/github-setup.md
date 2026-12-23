@@ -44,7 +44,7 @@ git commit -m "Signal Down website"
 ## Step 4: Push
 
 ```powershell
-git push -u origin main
+git push -u origin master
 ```
 
 The first time, Git Credential Manager (it comes with Git for Windows) opens a browser window to sign in. Sign in as **decoybreaks**, not your old account, and approve the access. Windows remembers it for later pushes.
@@ -78,7 +78,7 @@ Until then, the site shows the sample episodes in `public/media/`.
 
 ## Step 8: Require the checks on pull requests (optional)
 
-After the **Checks** workflow has run once, go to **Settings** > **Rules** > **Rulesets** > **New branch ruleset**. Target the default branch, turn on **Require status checks to pass**, and add the **checks** job. Pull requests into `main` can then only be merged when formatting, lint, type check and build pass.
+After the **Checks and deploy** workflow has run once, go to **Settings** > **Rules** > **Rulesets** > **New branch ruleset**. Target the default branch, turn on **Require status checks to pass**, and add the **checks** and **build** jobs. Pull requests into `master` can then only be merged when formatting, lint, type check and build pass.
 
 ## Day to day
 
@@ -94,4 +94,4 @@ git commit -m "Describe the change"
 git push
 ```
 
-Every push to `main` redeploys the site. The site also rebuilds by itself every morning at 05:15 UTC.
+Every push to `master` redeploys the site, but only if the checks and build pass. The site also rebuilds by itself every morning at 05:15 UTC.

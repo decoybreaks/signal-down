@@ -120,13 +120,17 @@ function check(ep: ManifestEpisode, i: number) {
 async function buildEpisode(ep: ManifestEpisode): Promise<Episode> {
   const { id } = ep;
   const tracklistText = await readText(`${id}/${id}.tracklist.txt`);
+  const badLines: string[] = [];
   const tracklist = tracklistText
-    ? parseTracklist(tracklistText, (line, n) =>
-        console.warn(
-          `[episodes] ${id}.tracklist.txt line ${n} skipped, expected "04:12 Artist - Title [Label]": ${line}`,
-        ),
-      )
+    ? parseTracklist(tracklistText, (line, n) => badLines.push(`  line ${n}: ${line}`))
     : [];
+  // Stop the build rather than publish a tracklist with tracks missing.
+  if (badLines.length) {
+    throw new Error(
+      `${id}/${id}.tracklist.txt has ${badLines.length} line(s) that can't be read.\n` +
+        `Each line should look like: 04:12 Artist - Title [Label]\n${badLines.join("\n")}`,
+    );
+  }
 
   const mp3 = ep.mp3 || fileUrl(id, `${id}.mp3`);
   const description = (ep.description ?? "").trim();

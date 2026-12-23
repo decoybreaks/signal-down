@@ -1,8 +1,13 @@
-name: Deploy to GitHub Pages
+name: Checks and deploy
 
+# One workflow, three jobs in a row:
+#   checks -> build -> deploy
+# Each job only starts if the one before it passed, so a broken change is never
+# published. Pull requests run checks and build only; they never deploy.
 on:
   push:
-    branches: [main]
+    branches: [master]
+  pull_request:
   # Rebuild every morning so episodes dated today go live on their own.
   schedule:
     - cron: "15 5 * * *" # 05:15 UTC daily
@@ -10,16 +15,42 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Newer pushes to a pull request replace older runs; deploys always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Formatting (Prettier)
+        run: npm run format:check
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+  build:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
 
@@ -39,18 +70,24 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          # Public address of the R2 bucket, e.g. https://media.your-domain.com.
+          # Public address of the R2 bucket, e.g. https://media.signal-down.com.
           # Set it under Settings > Secrets and variables > Actions > Variables.
           # Left empty, the site uses the sample episodes in public/media.
           MEDIA_URL: ${{ vars.MEDIA_URL }}
 
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

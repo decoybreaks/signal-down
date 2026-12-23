@@ -25,7 +25,9 @@ npm run lint:fix     # fix what ESLint can fix by itself
 npm run check        # what the pull request check runs: formatting, lint, type check
 ```
 
-Every pull request runs `.github/workflows/ci.yml`: formatting, lint, type check and a full build. To stop a pull request being merged until those pass, go to **Settings → Branches → Add branch protection rule** (or **Rules → Rulesets**) for `main`, turn on **Require status checks to pass**, and pick the **checks** job. It shows up in the list after the workflow has run once.
+Every pull request runs `.github/workflows/deploy.yml` up to the build: formatting, lint, type check, then a full build. To stop a pull request being merged until those pass, go to **Settings → Rules → Rulesets** for `master`, turn on **Require status checks to pass**, and pick the **checks** and **build** jobs. They show up in the list after the workflow has run once.
+
+Dependabot (`.github/dependabot.yml`) opens update pull requests once a month for npm packages and GitHub Actions. Merge them when the checks are green.
 
 ## Episodes come from Cloudflare R2
 
@@ -51,12 +53,12 @@ Name, description, contact emails and social links are in `site.config.ts`. Empt
 
 ## Deploy to GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`, every morning, and on demand from the Actions tab.
+The workflow in `.github/workflows/deploy.yml` (**Checks and deploy**) runs three jobs in a row: **checks** (formatting, lint, type check), **build**, and **deploy**. Each job only starts if the previous one passed, so a broken change is never published. It deploys on every push to `master`, every morning at 05:15 UTC, and on demand from the Actions tab. Pull requests run checks and build but never deploy.
 
 One-time setup:
 
 1. In the repo on GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Push to `main`. The site appears at `https://decoybreaks.github.io/signal-down/` (the workflow handles the sub-path). First time? [docs/github-setup.md](docs/github-setup.md) walks through the first push and sign-in.
+2. Push to `master`. The site appears at `https://decoybreaks.github.io/signal-down/` (the workflow handles the sub-path). First time? [docs/github-setup.md](docs/github-setup.md) walks through the first push and sign-in.
 3. For the custom domain `signal-down.com` (DNS records, HTTPS, email forwarding), follow **[docs/domain-setup.md](docs/domain-setup.md)**.
 
 No CNAME file is needed: with Actions deploys the domain is stored in the Pages settings. The next build picks up the new domain for the feed and share links automatically.

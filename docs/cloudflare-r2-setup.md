@@ -45,7 +45,7 @@ Plain text, one track per line: the start time, then `Artist - Title`, then the 
 - Time is `mm:ss`, or `h:mm:ss` past the hour.
 - Use `-` (space, dash, space) between artist and title. The site splits on the first one, so a title can contain a dash but an artist name should not.
 - Save it as UTF-8 (the default in Notepad and VS Code).
-- A line the site can't read is skipped, and the build log says which line it was.
+- If a line can't be read, the build stops and the log names the file and line number. The site keeps showing the previous version until you fix it and rebuild.
 
 ## The manifest
 
